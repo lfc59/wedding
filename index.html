@@ -134,15 +134,14 @@ document.documentElement.classList.add("js");
 {const els=document.querySelectorAll(".greet,.dv,section h2,section .sub,.card,fieldset,.pal,#f button,footer");
 els.forEach(e=>{e.classList.add("rv");const sib=[...e.parentElement.children].indexOf(e);e.style.transitionDelay=Math.min(sib,4)*.12+"s"});
 if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});els.forEach(e=>o.observe(e))}else els.forEach(e=>e.classList.add("in"))}
-const GUESTS={"anna":{greet:"Дорогая <b>Анна</b>,"},"dmitry-i-olga":{greet:"Дорогие <b>Дмитрий и Ольга</b>,"}};
+const GUESTS={"anna":{greet:"Дорогая <b>Анна</b>,"},"dmitry-i-olga":{greet:"Дорогие <b>Дмитрий и Ольга</b>,"},"roditeli":{greet:"Дорогие <b>родители</b>,"}};
 const FOOD=["Мясо","Рыба","Вегетарианское","Без глютена","Без лактозы"];
 const DRINK=["Красное вино","Белое вино","Шампанское","Виски","Коньяк","Водка","Безалкогольное"];
 const EMAIL="tretyakovlfc@ya.ru";
 const $=s=>document.querySelector(s);
-const id=(location.hash||"").slice(1).toLowerCase();
-const g=GUESTS[id];
-if(g)$("#hello").innerHTML=g.greet;
-const key=g?id:"guest-"+Math.random().toString(36).slice(2,8);
+let id,g,key;const rk="guest-"+Math.random().toString(36).slice(2,8);
+function setG(){try{id=decodeURIComponent((location.hash||"").slice(1)).trim().toLowerCase()}catch(_){id=""}g=GUESTS[id];key=g?id:rk;$("#hello").innerHTML=g?g.greet:"Дорогие гости"}
+setG();addEventListener("hashchange",setG);
 function opts(el,list,name){list.forEach(v=>{const l=document.createElement("label");const i=document.createElement("input");i.type="checkbox";i.name=name;i.value=v;const s=document.createElement("span");s.textContent=v;l.append(i,s);el.append(l)})}
 opts($("#food"),FOOD,"food");opts($("#drink"),DRINK,"drink");
 document.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener("change",()=>{$("#more").style.display=r.value.startsWith("К сожалению")&&r.checked?"none":"grid"}));
